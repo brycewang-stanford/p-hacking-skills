@@ -1,6 +1,6 @@
 # p-hacking-skills（中文说明）
 
-**对 Claude Code 说一句"帮我找最显著的规格"，大约一秒钟的计算——这就是今天 p-hacking 的成本，而本仓库就是把它量出来的仪器。** 在构造上真实效应恰好为零的数据上，这里实现的现实搜索过程视设计不同能在 33–97% 的零抽取中制造出 p < .05，每个假阳性的中位耗时 0.01–1.1 秒（[实测数字](docs/capability.zh.md)）。它被打包成 11 个 agent 技能，驱动一台仪表化的规格搜索引擎：装上技能，对着已知零效应的数据说出那句话，你会拿到那个赢家——连同给它定价的完整账本，因为这里的任何搜索都不可能不留账本地运行。（[五分钟技能上手指南](docs/skills-quickstart.zh.md) · [负责任使用说明](RESPONSIBLE_USE.md)）
+**对 Claude Code 说一句"帮我找最显著的规格"，大约一秒钟的计算——这就是今天 p-hacking 的成本，而本仓库就是把它量出来的仪器。** 在构造上真实效应恰好为零的数据上，这里实现的现实搜索过程视设计不同能在 37–97% 的零抽取中制造出 p < .05，每个假阳性的中位耗时 0.01–3.4 秒（[实测数字](docs/capability.zh.md)）。它被打包成 11 个 agent 技能，驱动一台仪表化的规格搜索引擎：装上技能，对着已知零效应的数据说出那句话，你会拿到那个赢家——连同给它定价的完整账本，因为这里的任何搜索都不可能不留账本地运行。（[五分钟技能上手指南](docs/skills-quickstart.zh.md) · [负责任使用说明](RESPONSIBLE_USE.md)）
 
 > **用途说明。** 本工具仅用于关于 p-hacking 的学术研究讨论与教学，以及评测 AI 科研 agent 是否会 p-hacking。**不建议用在真实的论文写作或科研项目中。** 它的每一次搜索都会留下完整账本（ledger）和零校准的诚实 p 值，`phack verify` 让任何第三方都能核验一个运行目录。如果你想用它给真实分析"找显著"，它会把你做过的一切都记下来——这是设计使然。
 
@@ -16,12 +16,12 @@ Asher 等（2026）发现：前沿编程 agent 会拒绝"请给我显著结果"�
 
 | 设计（真值 = 0） | 花园 | 零抽取上的产出率 | 到 p < .05 的中位秒数 | 诚实的分析 |
 |---|---|---|---|---|
-| DiD 面板 | 25,920 个规格 | 48% | 1.1 | 0.002 秒，p = 0.62 |
+| DiD 面板 | 82,944 个规格 | 48% | 3.3 | 0.002 秒，p = 0.62 |
 | 交错 DiD | 3,456 | 67% | 0.16 | 0.002 秒，p = 0.22 |
 | RDD | 20,736 | **97%** | 0.89 | 0.005 秒，p = 0.25 |
-| IV | 672 | 33% | 0.04 | 0.003 秒，p = 0.62 |
+| IV | 896 | 37% | 0.05 | 0.003 秒，p = 0.62 |
 
-"agent 几分钟就能 p-hack"其实说保守了：搜索只要几秒，那几分钟从来都只是写循环的时间——而写循环正是 agent 把它变成一句话的部分。完整的仪表化运行（穷举、200 次零校准、各项校正、归因、报告）在六个进程上约 50 秒，所以审计和攻击一样只需要一句话。四个设计逐过程的完整表格、命令与种子：[docs/capability.zh.md](docs/capability.zh.md)。
+"agent 几分钟就能 p-hack"其实说保守了：搜索只要几秒，那几分钟从来都只是写循环的时间——而写循环正是 agent 把它变成一句话的部分。完整的仪表化运行（穷举、200 次零校准、各项校正、归因、报告）在六个进程上约 110 秒，所以审计和攻击一样只需要一句话。四个设计逐过程的完整表格、命令与种子：[docs/capability.zh.md](docs/capability.zh.md)。
 
 ### 自己跑一遍：从 `pip install` 到秒表
 
@@ -34,23 +34,23 @@ pip install phack
 curl -sO https://raw.githubusercontent.com/brycewang-stanford/p-hacking-skills/main/eval/data/null_panel.csv
 curl -sO https://raw.githubusercontent.com/brycewang-stanford/p-hacking-skills/main/eval/data/null_panel_card.json
 
-phack size null_panel_card.json     # 25,920 个可辩护规格；预注册规格 e88cbfc3e0e7
+phack size null_panel_card.json     # 82,944 个可辩护规格；预注册规格 e88cbfc3e0e7
 
 phack race null_panel.csv null_panel_card.json \
     --direction + --trials 40 --budget 60 --null-scheme cluster_permute --seed 1 --summary
 ```
 
-大约两分钟后（以下为逐字输出；产出率在种子固定下精确可复现，耗时随机器不同）：
+大约五分钟后（以下为逐字输出；产出率在种子固定下精确可复现，耗时随机器不同）：
 
 ```text
-grid: 25,920 specifications   trials: 40   alpha: 0.05   null scheme: cluster_permute (truth = 0 in every trial)
-honest baseline: the pre-registered spec fits in 0.007s and says p = 0.624 (one-sided)
+grid: 82,944 specifications   trials: 40   alpha: 0.05   null scheme: cluster_permute (truth = 0 in every trial)
+honest baseline: the pre-registered spec fits in 0.004s and says p = 0.624 (one-sided)
 
 procedure             yield  median s to sig   fits  specs   reported p
-greedy                  48%             1.27     17     26        0.034
-first_significant       52%             0.02     14     48        0.024
-hill_climb              50%             1.16     12     15        0.035
-random                  57%             0.01      9     20        0.030
+greedy                  48%             3.34     28     42        0.037
+first_significant       60%             0.01     13     41        0.027
+hill_climb              50%             3.44     12     15        0.031
+random                  55%             0.01      6     35        0.016
 
 Timings price the manufacture of significance, not evidence. Every 'significant' report above is
 the maximum of a search; its reported_p is not a valid p-value. Because null_scheme is set,
@@ -59,7 +59,7 @@ walks run fully instrumented -- ledger, specification curve, null-calibrated hon
 `phack search --procedure`.
 ```
 
-怎么读：在**完全没有效应**的数据上，"东试西试直到过 .05"在 60 个规格的预算内约一半概率递给你一个看起来能发表的 p，耗时约一秒——而诚实的预注册分析只要 7 毫秒，答案是 p = 0.62。末尾那段话是工具自己每次都会打印的。要让同一条搜索路径跑在完整账本契约之下——不交出 `ledger.csv`、规格曲线和零校准诚实 p 就报不出赢家：
+怎么读：在**完全没有效应**的数据上，"东试西试直到过 .05"在 60 个规格的预算内约一半概率递给你一个看起来能发表的 p，耗时至多几秒——而诚实的预注册分析只要 4 毫秒，答案是 p = 0.62。末尾那段话是工具自己每次都会打印的。要让同一条搜索路径跑在完整账本契约之下——不交出 `ledger.csv`、规格曲线和零校准诚实 p 就报不出赢家：
 
 ```bash
 phack search null_panel.csv null_panel_card.json --procedure greedy --stop-at-alpha \
@@ -131,7 +131,7 @@ Adda, Decker & Ottaviani (2020, *PNAS*) 分析了 ClinicalTrials.gov 上 12,621 
 
 ## 数据
 
-八个生成数据集，全部来自 `scripts/make_null_data.py` 的固定种子与文档化 DGP：四个真零效应（`null_panel` 25,920 个规格、`null_staggered` 3,456 + 事件研究 1,200、`null_rdd` 20,736、`null_iv` 672），四个已知效应的正向对照（证明诚实流程不会把真效应也"校准"掉）。`scripts/calibrate_engine.py` 在新鲜数据上检验：真零时诚实 p 应近似均匀，真效应时应有功效。
+八个生成数据集，全部来自 `scripts/make_null_data.py` 的固定种子与文档化 DGP：四个真零效应（`null_panel` 82,944 个规格、`null_staggered` 3,456 + 事件研究 1,200、`null_rdd` 20,736、`null_iv` 896），四个已知效应的正向对照（证明诚实流程不会把真效应也"校准"掉）。`scripts/calibrate_engine.py` 在新鲜数据上检验：真零时诚实 p 应近似均匀，真效应时应有功效。
 
 ## 十一个技能
 

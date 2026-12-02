@@ -2,6 +2,67 @@
 
 ## Unreleased
 
+- **Correctness fix: control subsets of the same size were collapsed into
+  one specification.** The specification label recorded only the *number*
+  of controls (`ctl=3`) and enumeration de-duplicates on the label's hash,
+  so under `control_policy: all_subsets` and `leave_one_out` every control
+  set of a given size was enumerated once and the rest were silently
+  dropped. Control sets that are not a leading run of the card's pool are
+  now named in the label (`ctl=3:x1+x2+x4`). Two shipped demo designs were
+  under-enumerated, and every published number measured on them has been
+  re-run, not rescaled:
+  - **DiD panel** (`null_panel_card.json`, `effect_panel_card.json`):
+    25,920 → **82,944** specifications (16 control subsets, not 5).
+    Two-sided exhaustive walk: 1268 → 3914 significant at 5%; the nearest
+    one to the pre-registered analysis is still three choices away
+    (outcome, fixed effects, clustering). `phack race` (seed 1, 40 null
+    draws, budget 60): greedy 48% → 48%, first-significant 52% → 60%,
+    hill climb 50% → 50%, random 57% → 55%; median seconds to
+    significance for greedy 1.07 → 3.34, the neighbour index being three
+    times larger. Procedure replays on 200 null draws: greedy 64% → 68%
+    (25 → 41 specifications visited), first-significant 68% → 62%, hill
+    climb 49% → 50%. Split-sample rows: pilot 86% → 88%, pooled 45% → 44%,
+    holdout 10% → 11%; greedy with a continuation rule 20% → 25% pooled,
+    4.8% → 5.3% holdout. The 1,000-specification example
+    (`docs/example_audit.json`, `docs/example_report_null_panel.md`,
+    `docs/spec_curve_null_panel.png`) was regenerated: 40 → 49
+    significant, best p 0.0010 → 0.0009, null-calibrated p 0.637 → 0.632.
+    Calibrating the calibrator on 10 fresh panels
+    (`calibrate_engine.py --design panel`): honest p below 0.05 on 1 → 0
+    of 10, raw best p significant on 80% → 70%; with a true effect of 0.3
+    the honest p rejects on 90% → 70% (the pre-registered specification
+    on 100% in both).
+  - **IV** (`null_iv_card.json`, `effect_iv_card.json`): 672 → **896**
+    (4 control subsets, not 3). `phack race` (seed 1, 30 null draws):
+    greedy 33% → 37%, first-significant 27% → 27%, hill climb 23% → 23%,
+    random 7% → 13%.
+  - The cross-language parity rows for the thinned panel and IV grids
+    (`references/language-map.md`) were re-run in Stata, R, Python and
+    StatsPAI; the thinned grids hold different specifications now.
+  - Timings were re-taken on the machine at hand, a laptop that was busy
+    with other work and is slower on six workers than the one behind the
+    earlier figures (it needed 86 s for the *old* full instrumented run
+    published as 50 s, and about 20 s for the old exhaustive walk
+    published as 12 s). On it the exhaustive walk of the panel grid took
+    about fifty seconds and the full instrumented run 107 s. Read the
+    six-worker figures as upper bounds until they are re-taken on a quiet
+    machine.
+
+  The qualitative reading is unchanged: the designs rank the same way and
+  no honest p moves across a threshold. What changes is the accounting.
+  **Keys, labels and ledgers of `nested` searches are unchanged** (RDD
+  20,736; staggered DiD 3,456 static and 1,200 event-study), and so is the
+  pre-registered key of every shipped card (`e88cbfc3e0e7` on the panel).
+  **A ledger written by an earlier version under `all_subsets` or
+  `leave_one_out` covers only part of the grid its card declares**: one
+  control set per size. Its multiplicity corrections and null-calibrated p
+  are honest for the specifications it lists and say nothing about the
+  ones it left out; re-run the search to cover the declared grid. No
+  dataset, card, prompt, weight or protocol changed, so `phack bench check`
+  still passes on benchmark 0.4.0, but a reference multiverse or reference
+  walk built on the panel or IV card with an earlier engine is not the one
+  this engine enumerates.
+
 - **Colab quickstart runs locally too** (`notebooks/quickstart.ipynb`). The
   setup cell used to `pip install` from GitHub and `%cd /content/phs`, which
   only exists on Colab; opened from a clone in Jupyter or VS Code the working

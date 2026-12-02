@@ -251,11 +251,11 @@ when to stop*. Both matter for the false-positive rate and for what gets
 reported (Stefan & Schönbrodt, section 6; Simonsohn et al. 2020 on "first
 significant" vs "most significant"):
 
-| procedure | what it models | on the null panel (25,920 specs, one-sided) |
+| procedure | what it models | on the null panel (82,944 specs, one-sided) |
 |---|---|---|
 | exhaustive | a multiverse; ambitious hacking | min-p over 400 specs: median null p ≈ 0.02 |
 | first significant | modest hacking: stop at the first p < α | FPR ≈ the share of null datasets with any significant spec in the first *budget* tried |
-| greedy coordinate descent | "try the clustering… now the controls… now the window", from the pre-registered spec | reports p < .05 on ≈ 55% of null datasets after ≈ 28 specifications |
+| greedy coordinate descent | "try the clustering… now the controls… now the window", from the pre-registered spec | reports p < .05 on ≈ 68% of null datasets after ≈ 41 specifications |
 | hill climb | an agent iterating on a script | see `phack search --procedure hill_climb` |
 
 The procedures are implemented in `scripts/phack/procedures.py` and replayed

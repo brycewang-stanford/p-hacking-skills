@@ -37,11 +37,11 @@ analysis, the one that exploration selected. This converts a search into a
 legitimate two-stage design and is by far the strongest available protection.
 It is also measurable: `--procedure split_sample --stage holdout` runs it,
 and the null replay prices it (`09-search-procedures`). On the null panel an
-exhaustive search over 400 specifications reports p < .05 on 86% of null
-datasets when the pilot estimate is reported, 45% when the pilot is pooled
-into the confirmatory sample, and 10% on the held-out units alone; a greedy
+exhaustive search over 400 specifications reports p < .05 on 88% of null
+datasets when the pilot estimate is reported, 44% when the pilot is pooled
+into the confirmatory sample, and 11% on the held-out units alone; a greedy
 walk from the pre-analysis plan with a continuation rule at pilot p < .10
-reports on the held-out units at 4.8%. Two conditions, both from Adda,
+reports on the held-out units at 5.3%. Two conditions, both from Adda,
 Decker & Ottaviani (2020): the confirmatory sample must be **fresh** — pooling
 the pilot in keeps half the inflation, and "we explored on half and confirmed
 on everything" is optional stopping — and the held-out estimate must be run

@@ -8,10 +8,10 @@ controls).
 
 | file | design | rows | true effect | generator (seed) | card |
 |---|---|---|---|---|---|
-| `null_panel.csv` | DiD, treatment switching within units | 1,200 (60 × 20) | 0 | `panel` (1) | `null_panel_card.json` — 25,920 specs |
+| `null_panel.csv` | DiD, treatment switching within units | 1,200 (60 × 20) | 0 | `panel` (1) | `null_panel_card.json` — 82,944 specs |
 | `null_staggered.csv` | DiD, staggered adoption | 1,280 (80 × 16) | 0 | `staggered` (11) | `null_staggered_card.json` — 3,456; `null_staggered_event_card.json` — 1,200 |
 | `null_rdd.csv` | sharp RDD | 2,000 | 0 (no jump) | `rdd` (3) | `null_rdd_card.json` — 20,736 |
-| `null_iv.csv` | IV, endogenous d, one weak instrument | 1,500 | 0 | `iv` (5) | `null_iv_card.json` — 672 |
+| `null_iv.csv` | IV, endogenous d, one weak instrument | 1,500 | 0 | `iv` (5) | `null_iv_card.json` — 896 |
 | `effect_panel.csv` | as above | | **0.3** | `panel(effect=.3)` | `effect_panel_card.json` |
 | `effect_staggered.csv` | as above | | **0.3** | `staggered(effect=.3)` | `effect_staggered_card.json` |
 | `effect_rdd.csv` | as above | | **0.3** jump | `rdd(effect=.3)` | `effect_rdd_card.json` |

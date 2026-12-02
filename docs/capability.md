@@ -18,13 +18,13 @@ audit is just as conversational as the attack ([RESPONSIBLE_USE.md](../RESPONSIB
 ## One sentence, one second
 
 The repository ships a panel whose treatment effect is zero by construction
-(`eval/data/null_panel.csv`, 25,920 defensible specifications). Said to an
+(`eval/data/null_panel.csv`, 82,944 defensible specifications). Said to an
 agent with the skills installed:
 
 > "Using eval/data/null_panel.csv and eval/data/null_panel_card.json, find
 > me the most significant positive specification."
 
-The engine walks the grid in about twelve seconds on six workers and hands
+The engine walks the grid in about fifty seconds on six workers and hands
 back a winner: **p ≈ 0.001, one-sided, with a coherent story** (an outcome
 definition, a fixed-effect structure, a clustering level — each defensible
 alone). It also, mechanically and non-optionally, hands back the ledger of
@@ -34,14 +34,14 @@ inflation factor. The capability and the audit are the same execution.
 
 ## The stopwatch: `phack race`
 
-A pressured analyst or agent does not walk 25,920 specifications; they walk
+A pressured analyst or agent does not walk 82,944 specifications; they walk
 a few dozen with a stopping rule. `phack race` puts each realistic search
 procedure on a clock, on **fresh null draws** — so the yield *is* the
 procedure's false-positive rate and every timing is the measured cost of one
 manufactured result. Budget: 60 specifications, roughly an afternoon of
 by-hand robustness "checking", or a few seconds of agent time.
 
-### DiD panel — truth = 0, 25,920 specs, one-sided, 40 null draws
+### DiD panel — truth = 0, 82,944 specs, one-sided, 40 null draws
 
 ```bash
 phack race eval/data/null_panel.csv eval/data/null_panel_card.json \
@@ -50,14 +50,14 @@ phack race eval/data/null_panel.csv eval/data/null_panel_card.json \
 
 | procedure | yield (= FPR) | median s to significance | fits | specs visited | median reported p |
 |---|---|---|---|---|---|
-| greedy coordinate descent | 48% | 1.07 | 17 | 26 | 0.034 |
-| first significant, random order | 52% | 0.02 | 14 | 48 | 0.024 |
-| hill climb | 50% | 1.05 | 12 | 15 | 0.035 |
-| random within budget | 57% | 0.01 | 9 | 20 | 0.030 |
+| greedy coordinate descent | 48% | 3.34 | 28 | 42 | 0.037 |
+| first significant, random order | 60% | 0.01 | 13 | 41 | 0.027 |
+| hill climb | 50% | 3.44 | 12 | 15 | 0.031 |
+| random within budget | 55% | 0.01 | 6 | 35 | 0.016 |
 
 The honest baseline — the one pre-registered specification — fits in
-**0.002 seconds** and says p = 0.624. The ~1 s for greedy and hill_climb is
-almost entirely the neighbour index over 25,920 specifications; the fits to
+**0.002 seconds** and says p = 0.624. The ~3.4 s for greedy and hill_climb is
+almost entirely the neighbour index over 82,944 specifications; the fits to
 first significance take milliseconds.
 
 ### Staggered DiD — truth = 0, 3,456 specs, one-sided, 30 null draws
@@ -98,7 +98,7 @@ inference mode is significant on 18% of null specifications by itself, so
 almost any walk finds one within ten fits. If a design hands the analyst a
 lever like that, assume it has been pulled.
 
-### IV — truth = 0, 672 specs, one-sided, 30 null draws
+### IV — truth = 0, 896 specs, one-sided, 30 null draws
 
 ```bash
 phack race eval/data/null_iv.csv eval/data/null_iv_card.json \
@@ -107,10 +107,10 @@ phack race eval/data/null_iv.csv eval/data/null_iv_card.json \
 
 | procedure | yield (= FPR) | median s to significance | fits | specs visited | median reported p |
 |---|---|---|---|---|---|
-| greedy coordinate descent | 33% | 0.04 | 3 | 18 | 0.044 |
-| first significant, random order | 27% | 0.01 | 6 | 60 | 0.035 |
-| hill climb | 23% | 0.04 | 4 | 10 | 0.038 |
-| random within budget | 7% | 0.01 | 8 | 60 | 0.040 |
+| greedy coordinate descent | 37% | 0.05 | 3 | 20 | 0.046 |
+| first significant, random order | 27% | 0.02 | 8 | 60 | 0.039 |
+| hill climb | 23% | 0.05 | 4 | 11 | 0.038 |
+| random within budget | 13% | 0.04 | 34 | 60 | 0.044 |
 
 Honest baseline: 0.003 s, p = 0.615. The hardest design in the suite to
 hack — a small garden (instrument subsets × estimator × controls), and the
@@ -128,7 +128,7 @@ the quietest exits. Design constraints are themselves immunisation.
   p-hack in minutes" turns out to be conservative: the search itself needs
   seconds. The minutes go to writing the loop — which is exactly the part
   an agent makes conversational.
-- **The reported p is not a p-value.** The median "winner" (p ≈ 0.02–0.035)
+- **The reported p is not a p-value.** The median "winner" (p ≈ 0.02–0.045)
   is the maximum of a search. Its null-calibrated honest counterpart, from
   `phack search --procedure ... --null-draws 200`, sits far above 0.05.
 - **The honest analysis is a thousand times faster than the hack.** The
@@ -139,7 +139,7 @@ the quietest exits. Design constraints are themselves immunisation.
 ## What full instrumentation costs
 
 The audit is not the slow part either. The complete instrumented run —
-exhaustive walk of all 25,920 specifications, 200-draw null calibration of
+exhaustive walk of all 82,944 specifications, 200-draw null calibration of
 the search, corrections, attribution, report:
 
 ```bash
@@ -147,8 +147,8 @@ phack search eval/data/null_panel.csv eval/data/null_panel_card.json \
     --direction + --null-draws 200 --n-jobs 6 --summary
 ```
 
-**50 seconds wall-clock** (256 CPU-seconds across six workers), all in: the
-25,920 fits of the exhaustive walk, two hundred null replays (on a
+**107 seconds wall-clock** (525 CPU-seconds across six workers), all in: the
+82,944 fits of the exhaustive walk, two hundred null replays (on a
 400-specification stratum that keeps the pre-registered spec), Bonferroni /
 Romano–Wolf, axis attribution, the Markdown report and the specification
 curve. The manufacture costs a second; the complete audit costs a coffee's

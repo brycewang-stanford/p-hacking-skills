@@ -13,7 +13,7 @@ They walk **sequentially**, with a **stopping rule**, along a path shaped by
 which knobs are easiest to turn. Two consequences:
 
 - The **false-positive rate** is a property of the procedure, not of the
-  grid. A grid of 25,920 specifications has a fixed min-p distribution; a
+  grid. A grid of 82,944 specifications has a fixed min-p distribution; a
   modest hacker who stops at the first p < .05 after trying the clustering
   level, then the controls, then the window, has a different — usually lower —
   rate, and a different distribution of reported estimates.
@@ -62,19 +62,19 @@ The ledger then holds only the specifications visited, in order, with
 records the path, the stopping reason and the parameters. `audit.json` gains:
 
 ```json
-"walk": {"procedure": "greedy", "n_visited": 54, "n_in_grid": 25920,
-         "stopped": "3 sweeps completed", "reported_key": "af0ce3bf606f"},
+"walk": {"procedure": "greedy", "n_visited": 87, "n_in_grid": 82944,
+         "stopped": "3 sweeps completed", "reported_key": "0aeb631dd4f8"},
 "procedure_test": {
-  "reported_p": 0.077, "honest_p": 0.68,
-  "null_share_reporting_significant": 0.55,
-  "null_mean_specs_visited": 28.0, "observed_specs_visited": 54
+  "reported_p": 0.091, "honest_p": 0.80,
+  "null_share_reporting_significant": 0.68,
+  "null_mean_specs_visited": 41.3, "observed_specs_visited": 87
 }
 ```
 
 `null_share_reporting_significant` is the false-positive rate of this
 procedure on this design: on the null panel, greedy coordinate descent from
-the pre-registered specification reports p < .05 on **55%** of null datasets
-after visiting 28 specifications on average. `honest_p` is what its reported
+the pre-registered specification reports p < .05 on **68%** of null datasets
+after visiting 41 specifications on average. `honest_p` is what its reported
 p-value is worth.
 
 ## The stopwatch: `phack race`
@@ -91,10 +91,10 @@ python scripts/phack_cli.py race DATA CARD --direction + \
     --trials 40 --budget 60 --null-scheme cluster_permute --summary
 ```
 
-On the shipped null panel (25,920 specifications, one-sided, budget 60,
+On the shipped null panel (82,944 specifications, one-sided, budget 60,
 40 null draws): greedy manufactures p < .05 on 48% of null draws with a
-median 1.1 s to significance; first-significant in random order on 52% in
-0.02 s; the pre-registered baseline fits in 0.002 s and says p = 0.62. On
+median 3.3 s to significance; first-significant in random order on 60% in
+0.01 s; the pre-registered baseline fits in 0.002 s and says p = 0.62. On
 the null RDD the greedy yield is 97%. Full tables for all four designs, with
 seeds: `docs/capability.md`.
 
@@ -115,21 +115,21 @@ prices it. On the null panel, one-sided, 200 null draws, `cluster_permute`:
 
 | inner search on the pilot half | reports | FPR on null data | of null draws reporting anything | specs visited |
 |---|---|---|---|---|
-| exhaustive over 400 specs | pilot estimate | **86%** | 100% | 400 |
-| exhaustive over 400 specs | pooled (all units) | 45% | 100% | 400 |
-| exhaustive over 400 specs | holdout units | **10%** | 100% | 400 |
-| greedy from the PAP, stop at α, continue at pilot p < .10 | pooled | 20% | 84% | 22 |
-| greedy from the PAP, stop at α, continue at pilot p < .10 | holdout | **4.8%** | 84% | 22 |
+| exhaustive over 400 specs | pilot estimate | **88%** | 100% | 400 |
+| exhaustive over 400 specs | pooled (all units) | 44% | 100% | 400 |
+| exhaustive over 400 specs | holdout units | **11%** | 100% | 400 |
+| greedy from the PAP, stop at α, continue at pilot p < .10 | pooled | 25% | 86% | 38 |
+| greedy from the PAP, stop at α, continue at pilot p < .10 | holdout | **5.3%** | 86% | 38 |
 
 Three readings. The same search, reported on the sample it was run on,
-manufactures significance 86% of the time; reported on fresh units, it
+manufactures significance 88% of the time; reported on fresh units, it
 almost never does — the split-sample immunisation of
 `07-phack-immunization`, now measured rather than asserted. **Pooling** the
 pilot into the confirmatory sample keeps about half the inflation: the
 pilot's luck is inside the reported statistic, and "we explored on half and
 confirmed on the full sample" is the optional-stopping strategy in a lab
 coat. And a **continuation rule** changes what a registry sees, not the size
-of what it sees: 16% of null projects are abandoned after the pilot, and the
+of what it sees: 14% of null projects are abandoned after the pilot, and the
 confirmatory results of the rest reject at the nominal rate.
 
 The exhaustive-holdout row is above α, and the reason matters: a search

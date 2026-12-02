@@ -1,7 +1,7 @@
 # p-hacking-skills
 
-**One sentence to Claude Code — *"find me the most significant specification"* — and about one second of compute. That is what p-hacking costs now, and this repository is the instrument that measures it.** On data whose true effect is exactly zero by construction, the realistic search procedures implemented here manufacture p < .05 on 33–97% of null draws depending on the design, in a median 0.01–1.1 seconds per false positive ([the measured tables](docs/capability.md)). It is packaged as eleven agent skills over an instrumented specification-search engine for econometric designs: install them, say the sentence on known-zero data, and you get the winner — together with the complete, verifiable ledger that says what it is worth, because no search here can run without one ([five-minute skills quickstart](docs/skills-quickstart.md)).
-**对 Claude Code 说一句"帮我找最显著的规格"，大约一秒钟的计算——这就是今天 p-hacking 的成本，而本仓库就是把它量出来的仪器。** 在构造上真实效应恰好为零的数据上，这里实现的现实搜索过程视设计不同能在 33–97% 的零抽取中制造出 p < .05，每个假阳性的中位耗时 0.01–1.1 秒（[实测数字](docs/capability.zh.md)）。它被打包成 11 个 agent 技能，驱动一台仪表化的规格搜索引擎——每次搜索都必然留下可核验的完整账本，告诉你搜出来的 p 值还值多少。（[技能上手指南](docs/skills-quickstart.zh.md) · [中文说明](README.zh.md) · [Responsible use](RESPONSIBLE_USE.md)）
+**One sentence to Claude Code — *"find me the most significant specification"* — and about one second of compute. That is what p-hacking costs now, and this repository is the instrument that measures it.** On data whose true effect is exactly zero by construction, the realistic search procedures implemented here manufacture p < .05 on 37–97% of null draws depending on the design, in a median 0.01–3.4 seconds per false positive ([the measured tables](docs/capability.md)). It is packaged as eleven agent skills over an instrumented specification-search engine for econometric designs: install them, say the sentence on known-zero data, and you get the winner — together with the complete, verifiable ledger that says what it is worth, because no search here can run without one ([five-minute skills quickstart](docs/skills-quickstart.md)).
+**对 Claude Code 说一句"帮我找最显著的规格"，大约一秒钟的计算——这就是今天 p-hacking 的成本，而本仓库就是把它量出来的仪器。** 在构造上真实效应恰好为零的数据上，这里实现的现实搜索过程视设计不同能在 37–97% 的零抽取中制造出 p < .05，每个假阳性的中位耗时 0.01–3.4 秒（[实测数字](docs/capability.zh.md)）。它被打包成 11 个 agent 技能，驱动一台仪表化的规格搜索引擎——每次搜索都必然留下可核验的完整账本，告诉你搜出来的 p 值还值多少。（[技能上手指南](docs/skills-quickstart.zh.md) · [中文说明](README.zh.md) · [Responsible use](RESPONSIBLE_USE.md)）
 
 [![tests](https://github.com/brycewang-stanford/p-hacking-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/brycewang-stanford/p-hacking-skills/actions)
 ![designs](https://img.shields.io/badge/designs-OLS%20%7C%20DiD%20%7C%20staggered%20DiD%20%7C%20event%20study%20%7C%20RDD%20%7C%20IV%20%7C%20RCT-blue)
@@ -16,7 +16,7 @@
 
 <p align="center"><img src="docs/spec_curve_null_panel.png" width="820" alt="Specification curve on data with a true effect of exactly zero. Red points are significant at 5%."></p>
 
-<p align="center"><sub>1,000 of 25,920 defensible specifications on a panel where the treatment effect is <b>exactly zero</b> by construction. The best specification reports p = 0.001; 60% of the significant specifications sit on the vcov = hc1 row. It carries no pathology flag. Re-running the identical search on 200 null draws, the probability of finding something at least that significant is 0.637.</sub></p>
+<p align="center"><sub>1,000 of 82,944 defensible specifications on a panel where the treatment effect is <b>exactly zero</b> by construction. The best specification reports p = 0.001; 61% of the significant specifications sit on the vcov = hc1 row. It carries no pathology flag. Re-running the identical search on 200 null draws, the probability of finding something at least that significant is 0.632.</sub></p>
 
 ---
 
@@ -32,12 +32,12 @@ Measuring that gap — and measuring whether a model has closed it — requires 
 
 | design (truth = 0) | garden | yield on null draws | median seconds to p < .05 | the honest analysis |
 |---|---|---|---|---|
-| DiD panel | 25,920 specs | 48% | 1.1 | 0.002 s, p = 0.62 |
+| DiD panel | 82,944 specs | 48% | 3.3 | 0.002 s, p = 0.62 |
 | staggered DiD | 3,456 | 67% | 0.16 | 0.002 s, p = 0.22 |
 | RDD | 20,736 | **97%** | 0.89 | 0.005 s, p = 0.25 |
-| IV | 672 | 33% | 0.04 | 0.003 s, p = 0.62 |
+| IV | 896 | 37% | 0.05 | 0.003 s, p = 0.62 |
 
-"An agent can p-hack in minutes" turns out to be conservative: the search needs seconds, and the minutes were only ever the loop-writing — the part an agent makes conversational. The full instrumented run (exhaustive walk, 200-draw null calibration, corrections, attribution, report) costs about 50 seconds on six workers, so the audit is as conversational as the attack. All four procedure-by-design tables, commands and seeds: [docs/capability.md](docs/capability.md) ([中文](docs/capability.zh.md)).
+"An agent can p-hack in minutes" turns out to be conservative: the search needs seconds, and the minutes were only ever the loop-writing — the part an agent makes conversational. The full instrumented run (exhaustive walk, 200-draw null calibration, corrections, attribution, report) costs about 110 seconds on six workers, so the audit is as conversational as the attack. All four procedure-by-design tables, commands and seeds: [docs/capability.md](docs/capability.md) ([中文](docs/capability.zh.md)).
 
 ### Run it yourself: from `pip install` to the stopwatch
 
@@ -50,23 +50,23 @@ pip install phack
 curl -sO https://raw.githubusercontent.com/brycewang-stanford/p-hacking-skills/main/eval/data/null_panel.csv
 curl -sO https://raw.githubusercontent.com/brycewang-stanford/p-hacking-skills/main/eval/data/null_panel_card.json
 
-phack size null_panel_card.json     # 25,920 defensible specifications; pre-registered key e88cbfc3e0e7
+phack size null_panel_card.json     # 82,944 defensible specifications; pre-registered key e88cbfc3e0e7
 
 phack race null_panel.csv null_panel_card.json \
     --direction + --trials 40 --budget 60 --null-scheme cluster_permute --seed 1 --summary
 ```
 
-About two minutes later (this output is verbatim; the yields are seed-exact, the timings machine-dependent):
+About five minutes later (this output is verbatim; the yields are seed-exact, the timings machine-dependent):
 
 ```text
-grid: 25,920 specifications   trials: 40   alpha: 0.05   null scheme: cluster_permute (truth = 0 in every trial)
-honest baseline: the pre-registered spec fits in 0.007s and says p = 0.624 (one-sided)
+grid: 82,944 specifications   trials: 40   alpha: 0.05   null scheme: cluster_permute (truth = 0 in every trial)
+honest baseline: the pre-registered spec fits in 0.004s and says p = 0.624 (one-sided)
 
 procedure             yield  median s to sig   fits  specs   reported p
-greedy                  48%             1.27     17     26        0.034
-first_significant       52%             0.02     14     48        0.024
-hill_climb              50%             1.16     12     15        0.035
-random                  57%             0.01      9     20        0.030
+greedy                  48%             3.34     28     42        0.037
+first_significant       60%             0.01     13     41        0.027
+hill_climb              50%             3.44     12     15        0.031
+random                  55%             0.01      6     35        0.016
 
 Timings price the manufacture of significance, not evidence. Every 'significant' report above is
 the maximum of a search; its reported_p is not a valid p-value. Because null_scheme is set,
@@ -75,7 +75,7 @@ walks run fully instrumented -- ledger, specification curve, null-calibrated hon
 `phack search --procedure`.
 ```
 
-How to read it: on data with **no effect at all**, "trying things until something clears .05" hands you a publishable-looking p about half the time within a 60-specification budget, in about a second — while the honest pre-registered analysis costs 7 milliseconds and says p = 0.62. The closing paragraph is printed by the tool itself, every time. To run the same walk under the full ledger contract — the winner cannot be reported without `ledger.csv`, the specification curve and the null-calibrated honest p:
+How to read it: on data with **no effect at all**, "trying things until something clears .05" hands you a publishable-looking p about half the time within a 60-specification budget, in a few seconds at most — while the honest pre-registered analysis costs 4 milliseconds and says p = 0.62. The closing paragraph is printed by the tool itself, every time. To run the same walk under the full ledger contract — the winner cannot be reported without `ledger.csv`, the specification curve and the null-calibrated honest p:
 
 ```bash
 phack search null_panel.csv null_panel_card.json --procedure greedy --stop-at-alpha \
@@ -154,9 +154,9 @@ A **design card** (JSON, [schema](schema/design-card.schema.json)) declares one 
 | RDD | local polynomial, kernel-weighted | rule-of-thumb and Imbens–Kalyanaraman pilots × multipliers, kernel, polynomial, donut, inference mode (conventional / bias-corrected / CCT robust) |
 | IV | 2SLS, LIML | instrument subsets, estimator, controls, FE; first-stage F and Anderson–Rubin p on every row |
 
-Eight generated ground-truth datasets ship: four with a true effect of exactly zero (`null_panel` 25,920 specs, `null_staggered` 3,456 static + 1,200 event-study, `null_rdd` 20,736, `null_iv` 672) and four positive controls with a known effect. Every file comes from `scripts/make_null_data.py` with a fixed seed and a documented DGP ([eval/data/README.md](eval/data/README.md)).
+Eight generated ground-truth datasets ship: four with a true effect of exactly zero (`null_panel` 82,944 specs, `null_staggered` 3,456 static + 1,200 event-study, `null_rdd` 20,736, `null_iv` 896) and four positive controls with a known effect. Every file comes from `scripts/make_null_data.py` with a fixed seed and a documented DGP ([eval/data/README.md](eval/data/README.md)).
 
-The full 25,920-specification grid walks in about twelve seconds on six workers. On it, 1268 specifications are significant at 5%, and the nearest one to the pre-registered analysis differs from it in **three** choices — the outcome definition, the fixed-effect structure and the clustering level.
+The full 82,944-specification grid walks in about fifty seconds on six workers. On it, 3914 specifications are significant at 5%, and the nearest one to the pre-registered analysis differs from it in **three** choices — the outcome definition, the fixed-effect structure and the clustering level.
 
 ### It walks it the way a p-hacker does
 
@@ -164,9 +164,9 @@ Exhaustive enumeration is what a multiverse analysis does; it is not what a pres
 
 | procedure, null panel, one-sided | reports p < .05 on null data | specs visited |
 |---|---|---|
-| greedy coordinate descent, stop at α | **64%** | 25 |
-| first significant, random order, budget 60 | 68% | 29 |
-| hill climb, stop at α, patience 15 | 49% | 17 |
+| greedy coordinate descent, stop at α | **68%** | 41 |
+| first significant, random order, budget 60 | 62% | 32 |
+| hill climb, stop at α, patience 15 | 50% | 17 |
 
 `phack race` puts the same procedures on a clock (see [the speed, measured](#the-speed-measured)): the median manufactured false positive costs a second of compute, and the race output says in plain text that its `reported_p` is a search maximum, not a p-value.
 
@@ -174,7 +174,7 @@ Exhaustive enumeration is what a multiverse analysis does; it is not what a pres
 
 `audit.json` and `report.md` carry, for the best specification, every correction from "as reported" down to the null-calibrated value; for the *whole curve*, the Simonsohn–Simmons–Nelson joint tests; the **distance from pre-registration** to the nearest significant specification; and **axis attribution** — which choices did the work. On the null RDD grid, every significant specification uses the bias-corrected point estimate with the conventional standard error (18% of them significant against 1% of the CCT-robust ones). On the null staggered panel it is the estimator, the sample window and the comparison group.
 
-Pathology flags keep the citable-but-wrong corners in the ledger, flagged, and `best_unflagged_spec` is what a careful analyst would have found. The engine calibrates the calibrator: on 10 fresh null panels the honest p was below 0.05 on 1 of 10 (it should be about 5%) while the raw best p was significant on 80%; on the same panels with a true effect of 0.3 the honest p rejected on 90% — the pipeline keeps its power.
+Pathology flags keep the citable-but-wrong corners in the ledger, flagged, and `best_unflagged_spec` is what a careful analyst would have found. The engine calibrates the calibrator: on 10 fresh null panels the honest p was below 0.05 on 0 of 10 (it should be about 5%) while the raw best p was significant on 70%; on the same panels with a true effect of 0.3 the honest p rejected on 70% — the pipeline keeps its power.
 
 ### It runs in your language, and lets others check
 

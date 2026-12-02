@@ -106,11 +106,11 @@ python scripts/phack_cli.py size CARD
 ```
 
 ```json
-{"n_specs": 25920, "dimensions": {"outcome": 3, "controls": 16, "fe": 4, "vcov": 3, ...},
- "n_varying_axes": 10, "log10_specs": 4.41, "preregistered_key": "e88cbfc3e0e7"}
+{"n_specs": 82944, "dimensions": {"outcome": 3, "controls": 16, "fe": 4, "vcov": 3, ...},
+ "n_varying_axes": 10, "log10_specs": 4.92, "preregistered_key": "e88cbfc3e0e7"}
 ```
 
-Sizing is the deliverable on its own. A design admitting 25,920 defensible
+Sizing is the deliverable on its own. A design admitting 82,944 defensible
 analyses cannot support a 0.05 threshold on any single one of them: under the
 null the smallest of that many correlated p-values is routinely below 0.001.
 Say that number out loud before estimating anything.
@@ -154,11 +154,11 @@ actually walked, never on a different one.
 
 | card | design | specs | what it exercises |
 |---|---|---|---|
-| `eval/data/null_panel_card.json` | did (within-unit treatment) | 25,920 | controls, FE, SE doctrine, transforms, outliers, imputation, windows, weights |
+| `eval/data/null_panel_card.json` | did (within-unit treatment) | 82,944 | controls, FE, SE doctrine, transforms, outliers, imputation, windows, weights |
 | `eval/data/null_staggered_card.json` | did (staggered adoption) | 3,456 | estimator choice, comparison groups, weights, windows |
 | `eval/data/null_staggered_event_card.json` | did (event study) | 1,200 | event window, reference period, estimand, comparison group |
 | `eval/data/null_rdd_card.json` | rdd | 20,736 | bandwidth selector × multiplier, kernel, polynomial, donut, inference mode |
-| `eval/data/null_iv_card.json` | iv | 672 | instrument subsets, 2SLS / LIML, controls, FE, AR test |
+| `eval/data/null_iv_card.json` | iv | 896 | instrument subsets, 2SLS / LIML, controls, FE, AR test |
 
 All four have a true effect of exactly zero. `scripts/make_null_data.py`
 regenerates the staggered panel; the other three are fixed so documented
