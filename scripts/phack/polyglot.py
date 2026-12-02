@@ -1381,9 +1381,18 @@ def fit_one(s, d):
         return res
     fml = "_y ~ _d" + ctl_txt
     if fe:
-        m = sp.hdfe_ols(fml + " | " + " + ".join(fe), d, cluster=([s["cluster1"], s["cluster2"]] if s["vcov"] == "twoway" else cl),
-                        se_type=None if s["vcov"] in ("cluster", "twoway", "iid") else s["vcov"],
-                        weights=s["weight"] or None)
+        hc = None if s["vcov"] in ("cluster", "twoway", "iid") else s["vcov"]
+        kw = dict(cluster=([s["cluster1"], s["cluster2"]] if s["vcov"] == "twoway" else cl), weights=s["weight"] or None)
+        if hc and s["weight"]:
+            # weighted + heteroskedasticity-robust: hdfe_ols's vce= menu is unweighted, feols covers it
+            m = sp.feols(fml + " | " + " + ".join(fe), d, vcov=hc.upper(), weights=s["weight"])
+        else:
+            try:
+                # current StatsPAI: the variance is chosen with vce= (se_type= no longer selects it)
+                m = sp.hdfe_ols(fml + " | " + " + ".join(fe), d, **kw, **({"vce": hc} if hc else {}))
+            except TypeError:
+                # StatsPAI releases whose hdfe_ols has no vce= argument
+                m = sp.hdfe_ols(fml + " | " + " + ".join(fe), d, se_type=hc, **kw)
     else:
         m = sp.regress(fml, d, robust=("nonrobust" if s["vcov"] in ("iid", "cluster", "twoway") else s["vcov"]),
                        cluster=cl, weights=(d[s["weight"]] if s["weight"] else None))

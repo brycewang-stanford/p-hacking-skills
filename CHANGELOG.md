@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- **StatsPAI runner: heteroskedasticity-robust rows with fixed effects.**
+  The exported `run_specs_statspai.py` asked `sp.hdfe_ols` for a robust
+  variance with `se_type=`. Current StatsPAI (checked on 1.47.0) chooses the
+  variance with `vce=` and refuses `se_type='hc1'`, so those rows came back
+  as errors: 8 of the first 42 panel specifications. The runner now passes
+  `vce=`, falls back to `se_type=` only when `hdfe_ols` has no `vce=`
+  argument, and sends weighted robust rows to `sp.feols`, which `hdfe_ols`
+  does not cover. On the same 42 specifications StatsPAI 1.47.0 now returns
+  0 errors. Under StatsPAI 1.22.0 the old call ran without error but its
+  standard errors on these rows differ from the HC1 values (for example
+  0.0806 against 0.0800), so robust fixed-effect rows in StatsPAI ledgers
+  written with older StatsPAI releases should be re-run. The StatsPAI
+  column of `docs/language-map.md` was measured with StatsPAI 1.22 and has
+  not been re-measured.
+
 - **Correctness fix: control subsets of the same size were collapsed into
   one specification.** The specification label recorded only the *number*
   of controls (`ctl=3`) and enumeration de-duplicates on the label's hash,
