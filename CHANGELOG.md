@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.1 — every declared control subset is counted
 
 - **StatsPAI runner: heteroskedasticity-robust rows with fixed effects.**
   The exported `run_specs_statspai.py` asked `sp.hdfe_ols` for a robust
