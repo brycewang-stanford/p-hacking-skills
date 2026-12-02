@@ -156,3 +156,26 @@ def test_ik_bandwidth_is_finite_and_scales_with_n():
     x = rng.uniform(-1, 1, 3000); y = 0.5 * (x >= 0) + x + rng.normal(0, .5, 3000)
     h_big = core.ik_bandwidth(y, x); h_small = core.ik_bandwidth(y[:500], x[:500])
     assert 0 < h_big < 2 and h_small > h_big * 0.8
+
+
+def test_control_policies_enumerate_every_declared_subset():
+    """Two control sets of the same size are different specifications.
+
+    The label used to record only the number of controls, so ``all_subsets``
+    and ``leave_one_out`` collapsed to one set per size.
+    """
+    base = {"outcomes": ["y"], "treatment": "d", "controls_pool": ["a", "b", "c", "e"]}
+    expected = {"none": 1, "nested": 5, "leave_one_out": 6, "all_subsets": 16}
+    for policy, n_sets in expected.items():
+        specs = grid.enumerate_specs(grid.load_card(dict(base, control_policy=policy)))
+        assert len({s.controls for s in specs}) == n_sets, policy
+        assert len({s.key() for s in specs}) == len(specs)
+
+
+def test_nested_control_sets_keep_their_historical_label():
+    base = {"outcomes": ["y"], "treatment": "d", "controls_pool": ["a", "b", "c"]}
+    nested = grid.enumerate_specs(grid.load_card(dict(base, control_policy="nested")))
+    subsets = grid.enumerate_specs(grid.load_card(dict(base, control_policy="all_subsets")))
+    # every nested specification appears under all_subsets with the same key
+    assert {s.key() for s in nested} <= {s.key() for s in subsets}
+    assert all(":" not in s.label().split(" | ")[2] for s in nested)

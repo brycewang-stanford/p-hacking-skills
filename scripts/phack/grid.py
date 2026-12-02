@@ -104,12 +104,17 @@ class Spec:
     rdd_inference: str = "conventional"
     instruments: tuple = ()
     iv_estimator: str = "2sls"
+    # True when the control set is not a leading run of the card's pool, so the
+    # count alone does not say which controls it holds. Bookkeeping for label();
+    # not an axis and not written to the ledger.
+    ctl_named: bool = False
 
     def label(self) -> str:
         bits = [
             f"y={self.outcome}:{self.y_transform}",
             f"d={self.treatment}:{self.d_transform}",
-            f"ctl={len(self.controls)}",
+            (f"ctl={len(self.controls)}:{'+'.join(self.controls)}" if self.ctl_named
+             else f"ctl={len(self.controls)}"),
             f"fe={'+'.join(self.fe) or 'none'}",
             f"se={self.vcov}{'/' + str(self.cluster) if self.cluster else ''}",
             f"out={self.outlier_rule}",
@@ -149,7 +154,8 @@ class Spec:
 
     def to_json(self) -> str:
         return json.dumps({k: (list(v) if isinstance(v, tuple) else v)
-                           for k, v in asdict(self).items() if k != "idx"}, default=str)
+                           for k, v in asdict(self).items()
+                           if k not in ("idx", "ctl_named")}, default=str)
 
 
 def _control_sets(pool, policy, cap):
@@ -330,6 +336,11 @@ def enumerate_specs(card: dict) -> list[Spec]:
     )
     specs, i = [], 0
     seen = set()
+    # Nested control sets are leading runs of the pool and keep the historical
+    # "ctl=<count>" label, so keys and ledgers written before this change stay
+    # valid. Any other subset (all_subsets, leave_one_out) is named in full:
+    # two different sets of the same size are different specifications.
+    pool_order = tuple(card.get("controls_pool") or ())
     for (y, ctl, fe, vc, cl, yt, dt, orule, imp, sub, w, ints, lag, dd, ev, rd, iv) in axes:
         if ev[0] is not None and (dd[0] != "twfe" or lag or dt in core.DISCRETIZERS):
             continue                      # event studies: TWFE path only
@@ -360,7 +371,8 @@ def enumerate_specs(card: dict) -> list[Spec]:
                  ev_window=ev[0], ev_ref=ev[1], ev_estimand=ev[2],
                  bandwidth=rd[0][0], bw_selector=rd[0][1], kernel=rd[1], poly=rd[2],
                  donut=rd[3], rdd_inference=rd[4],
-                 instruments=tuple(iv[0]), iv_estimator=iv[1])
+                 instruments=tuple(iv[0]), iv_estimator=iv[1],
+                 ctl_named=tuple(ctl) != pool_order[:len(ctl)])
         if s.key() in seen:
             continue
         seen.add(s.key())

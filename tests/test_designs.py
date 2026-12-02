@@ -59,7 +59,7 @@ def test_rdd_grid_and_null():
 def test_iv_grid_and_weak_flag():
     df = pd.read_csv(os.path.join(ROOT, "null_iv.csv"))
     card = grid.load_card(os.path.join(ROOT, "null_iv_card.json"))
-    assert grid.universe_size(card)["n_specs"] == 672
+    assert grid.universe_size(card)["n_specs"] == 896  # 4 control subsets, not 3
     specs = grid.enumerate_specs(card)[::12]
     led = search.flag_pathologies(search.run(df, card, specs=specs), card)
     assert (led["status"] == "ok").all()

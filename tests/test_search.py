@@ -20,7 +20,7 @@ def card():
 
 
 def test_universe_size_is_documented_number(card):
-    assert grid.universe_size(card)["n_specs"] == 25920
+    assert grid.universe_size(card)["n_specs"] == 82944  # 16 control subsets, not 5
 
 
 def test_card_rejects_unknown_keys():
