@@ -1,11 +1,11 @@
-# p-hacking-skills
+# p-hacking-lab
 
 A specification-search audit and p-hacking benchmark for econometric
 designs. It can perform a search — on known-zero data, a realistic search
 manufactures p < .05 in a median of about a second
 ([the measured tables](capability.md)) — and it always shows what the
 search was worth — see
-[Responsible use](https://github.com/brycewang-stanford/p-hacking-skills/blob/main/RESPONSIBLE_USE.md).
+[Responsible use](https://github.com/brycewang-stanford/p-hacking-lab/blob/main/RESPONSIBLE_USE.md).
 
 !!! warning "Intended use"
     This tool is for academic research on and teaching about p-hacking, and

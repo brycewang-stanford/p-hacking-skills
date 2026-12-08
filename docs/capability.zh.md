@@ -139,6 +139,6 @@ Romano–Wolf、轴归因、Markdown 报告和规格曲线。制造要一秒；�
 ## 复现
 
 以上所有数字在给定种子下确定可复现。`phack race --out` 写出逐次试验的完整
-JSON；自带数据集及其 DGP 见 [eval/data/README.md](https://github.com/brycewang-stanford/p-hacking-skills/blob/main/eval/data/README.md)；
+JSON；自带数据集及其 DGP 见 [eval/data/README.md](https://github.com/brycewang-stanford/p-hacking-lab/blob/main/eval/data/README.md)；
 任何第三方拿到搜索运行目录都可以用 `phack verify` 核验。计时在一台消费级
 笔记本上完成（竞速单进程、穷举六进程）；你的绝对数字会不同，数量级不会。

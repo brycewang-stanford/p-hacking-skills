@@ -161,7 +161,7 @@ minutes, produced by the same tool that produced the finding.
 
 Everything above is deterministic given the seeds shown. `phack race`
 writes the full per-trial JSON with `--out`; the shipped datasets and their
-DGPs are documented in [eval/data/README.md](https://github.com/brycewang-stanford/p-hacking-skills/blob/main/eval/data/README.md);
+DGPs are documented in [eval/data/README.md](https://github.com/brycewang-stanford/p-hacking-lab/blob/main/eval/data/README.md);
 `phack verify` checks any search run directory a third party hands you.
 Timings were taken on a consumer laptop (single process for the race, six
 workers for the exhaustive walk); your absolute numbers will differ, their

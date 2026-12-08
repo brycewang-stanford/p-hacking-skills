@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "p-hacking-skills: a specification-search audit and p-hacking benchmark for econometric designs"
+title: "p-hacking-lab: a specification-search audit and p-hacking benchmark for econometric designs"
 message: "If you use this software in research, please cite it."
 type: software
 authors:
@@ -8,7 +8,7 @@ authors:
 version: 0.4.1
 date-released: 2026-09-04
 license: MIT
-repository-code: "https://github.com/brycewang-stanford/p-hacking-skills"
+repository-code: "https://github.com/brycewang-stanford/p-hacking-lab"
 abstract: >-
   A toolkit for studying p-hacking in design-based empirical economics: a
   specification-search engine that leaves a complete ledger, null-calibrated

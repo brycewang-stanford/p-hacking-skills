@@ -36,9 +36,9 @@ docs = ["mkdocs>=1.5", "mkdocs-material>=9"]
 phack = "phack.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/brycewang-stanford/p-hacking-skills"
-Documentation = "https://brycewang-stanford.github.io/p-hacking-skills/"
-Changelog = "https://github.com/brycewang-stanford/p-hacking-skills/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/brycewang-stanford/p-hacking-lab"
+Documentation = "https://github.com/brycewang-stanford/p-hacking-lab/tree/main/docs"
+Changelog = "https://github.com/brycewang-stanford/p-hacking-lab/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
 package-dir = { "" = "scripts" }

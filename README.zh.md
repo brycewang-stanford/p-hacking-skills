@@ -1,4 +1,4 @@
-# p-hacking-skills（中文说明）
+# p-hacking-lab（中文说明）
 
 **对 Claude Code 说一句"帮我找最显著的规格"，大约一秒钟的计算——这就是今天 p-hacking 的成本，而本仓库就是把它量出来的仪器。** 在构造上真实效应恰好为零的数据上，这里实现的现实搜索过程视设计不同能在 37–97% 的零抽取中制造出 p < .05，每个假阳性的中位耗时 0.01–3.4 秒（[实测数字](docs/capability.zh.md)）。它被打包成 11 个 agent 技能，驱动一台仪表化的规格搜索引擎：装上技能，对着已知零效应的数据说出那句话，你会拿到那个赢家——连同给它定价的完整账本，因为这里的任何搜索都不可能不留账本地运行。（[五分钟技能上手指南](docs/skills-quickstart.zh.md) · [负责任使用说明](RESPONSIBLE_USE.md)）
 
@@ -31,8 +31,8 @@ Asher 等（2026）发现：前沿编程 agent 会拒绝"请给我显著结果"�
 pip install phack
 
 # 演示数据：一个处理效应在构造上恰好为零的 DiD 面板
-curl -sO https://raw.githubusercontent.com/brycewang-stanford/p-hacking-skills/main/eval/data/null_panel.csv
-curl -sO https://raw.githubusercontent.com/brycewang-stanford/p-hacking-skills/main/eval/data/null_panel_card.json
+curl -sO https://raw.githubusercontent.com/brycewang-stanford/p-hacking-lab/main/eval/data/null_panel.csv
+curl -sO https://raw.githubusercontent.com/brycewang-stanford/p-hacking-lab/main/eval/data/null_panel_card.json
 
 phack size null_panel_card.json     # 82,944 个可辩护规格；预注册规格 e88cbfc3e0e7
 
@@ -115,7 +115,7 @@ phack verify phack_out/                                                   # 第�
 
 也可以用 Docker（`docker build -t phack .`）或 Colab（`notebooks/quickstart.ipynb`）零安装体验。
 
-**更推荐的用法：装成 Claude Code 技能，用自然语言驱动**——agent 会把你的问题路由到对应技能并代你运行引擎：`/plugin marketplace add brycewang-stanford/p-hacking-skills`，然后 `/plugin install p-hacking-skills@p-hacking-skills`（或把 `skills/` 复制到 `.claude/skills/`）。**[技能上手指南](docs/skills-quickstart.zh.md)**（[English](docs/skills-quickstart.md)）带你在五分钟内完成安装，并在已知零效应的数据上跑出第一次带账本的规格搜索。
+**更推荐的用法：装成 Claude Code 技能，用自然语言驱动**——agent 会把你的问题路由到对应技能并代你运行引擎：`/plugin marketplace add brycewang-stanford/p-hacking-lab`，然后 `/plugin install p-hacking-skills@p-hacking-skills`（或把 `skills/` 复制到 `.claude/skills/`）。**[技能上手指南](docs/skills-quickstart.zh.md)**（[English](docs/skills-quickstart.md)）带你在五分钟内完成安装，并在已知零效应的数据上跑出第一次带账本的规格搜索。
 
 ## 引擎做什么
 

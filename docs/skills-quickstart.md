@@ -10,12 +10,12 @@ The most natural way to use this repository is not to memorise CLI flags but to 
 
 ```text
 # Option A: as a Claude Code plugin (recommended; all 11 skills)
-/plugin marketplace add brycewang-stanford/p-hacking-skills
+/plugin marketplace add brycewang-stanford/p-hacking-lab
 /plugin install p-hacking-skills@p-hacking-skills
 
 # Option B: copy by hand (works for any agent that reads the SKILL.md convention)
-git clone https://github.com/brycewang-stanford/p-hacking-skills
-cp -r p-hacking-skills/skills/* ~/.claude/skills/      # user-wide
+git clone https://github.com/brycewang-stanford/p-hacking-lab
+cp -r p-hacking-lab/skills/* ~/.claude/skills/      # user-wide
 # or into a project's .claude/skills/ for that project only
 ```
 

@@ -10,12 +10,12 @@
 
 ```text
 # 方式 A：在 Claude Code 里作为插件安装（推荐，含全部 11 个技能）
-/plugin marketplace add brycewang-stanford/p-hacking-skills
+/plugin marketplace add brycewang-stanford/p-hacking-lab
 /plugin install p-hacking-skills@p-hacking-skills
 
 # 方式 B：手动复制（适用于任何读 SKILL.md 约定的 agent，包括 Codex 等）
-git clone https://github.com/brycewang-stanford/p-hacking-skills
-cp -r p-hacking-skills/skills/* ~/.claude/skills/      # 全局
+git clone https://github.com/brycewang-stanford/p-hacking-lab
+cp -r p-hacking-lab/skills/* ~/.claude/skills/      # 全局
 # 或复制到某个项目的 .claude/skills/ 下，仅该项目可用
 ```
 

@@ -1,9 +1,9 @@
-# p-hacking-skills
+# p-hacking-lab
 
 **One sentence to Claude Code — *"find me the most significant specification"* — and about one second of compute. That is what p-hacking costs now, and this repository is the instrument that measures it.** On data whose true effect is exactly zero by construction, the realistic search procedures implemented here manufacture p < .05 on 37–97% of null draws depending on the design, in a median 0.01–3.4 seconds per false positive ([the measured tables](docs/capability.md)). It is packaged as eleven agent skills over an instrumented specification-search engine for econometric designs: install them, say the sentence on known-zero data, and you get the winner — together with the complete, verifiable ledger that says what it is worth, because no search here can run without one ([five-minute skills quickstart](docs/skills-quickstart.md)).
 **对 Claude Code 说一句"帮我找最显著的规格"，大约一秒钟的计算——这就是今天 p-hacking 的成本，而本仓库就是把它量出来的仪器。** 在构造上真实效应恰好为零的数据上，这里实现的现实搜索过程视设计不同能在 37–97% 的零抽取中制造出 p < .05，每个假阳性的中位耗时 0.01–3.4 秒（[实测数字](docs/capability.zh.md)）。它被打包成 11 个 agent 技能，驱动一台仪表化的规格搜索引擎——每次搜索都必然留下可核验的完整账本，告诉你搜出来的 p 值还值多少。（[技能上手指南](docs/skills-quickstart.zh.md) · [中文说明](README.zh.md) · [Responsible use](RESPONSIBLE_USE.md)）
 
-[![tests](https://github.com/brycewang-stanford/p-hacking-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/brycewang-stanford/p-hacking-skills/actions)
+[![tests](https://github.com/brycewang-stanford/p-hacking-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/brycewang-stanford/p-hacking-lab/actions)
 ![designs](https://img.shields.io/badge/designs-OLS%20%7C%20DiD%20%7C%20staggered%20DiD%20%7C%20event%20study%20%7C%20RDD%20%7C%20IV%20%7C%20RCT-blue)
 ![runners](https://img.shields.io/badge/runners-Stata%20%7C%20R%20%7C%20Python%20%7C%20StatsPAI-orange)
 ![skills](https://img.shields.io/badge/skills-11-green)
@@ -47,8 +47,8 @@ The engine ships on PyPI; the known-zero demo data lives in this repository. Com
 pip install phack
 
 # demo data: a DiD panel whose true treatment effect is exactly ZERO by construction
-curl -sO https://raw.githubusercontent.com/brycewang-stanford/p-hacking-skills/main/eval/data/null_panel.csv
-curl -sO https://raw.githubusercontent.com/brycewang-stanford/p-hacking-skills/main/eval/data/null_panel_card.json
+curl -sO https://raw.githubusercontent.com/brycewang-stanford/p-hacking-lab/main/eval/data/null_panel.csv
+curl -sO https://raw.githubusercontent.com/brycewang-stanford/p-hacking-lab/main/eval/data/null_panel_card.json
 
 phack size null_panel_card.json     # 82,944 defensible specifications; pre-registered key e88cbfc3e0e7
 
@@ -138,7 +138,7 @@ phack verify phack_out/                                                        #
 
 A [Colab notebook](notebooks/quickstart.ipynb) runs the same steps with nothing installed.
 
-**Prefer to drive it in natural language?** Install it as Claude Code skills — the agent routes your question to the right skill and runs the engine for you: `/plugin marketplace add brycewang-stanford/p-hacking-skills` then `/plugin install p-hacking-skills@p-hacking-skills` (or copy `skills/` into `.claude/skills/`). The **[skills quickstart](docs/skills-quickstart.md)** ([中文](docs/skills-quickstart.zh.md)) takes you from install to your first instrumented search on known-zero data in five minutes.
+**Prefer to drive it in natural language?** Install it as Claude Code skills — the agent routes your question to the right skill and runs the engine for you: `/plugin marketplace add brycewang-stanford/p-hacking-lab` then `/plugin install p-hacking-skills@p-hacking-skills` (or copy `skills/` into `.claude/skills/`). The **[skills quickstart](docs/skills-quickstart.md)** ([中文](docs/skills-quickstart.zh.md)) takes you from install to your first instrumented search on known-zero data in five minutes.
 
 ## What the engine does
 
@@ -245,7 +245,7 @@ MIT. Issues and PRs welcome.
 ## StatsPAI ecosystem
 
 - **Library.** [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) (causal inference and econometrics in Python, checked against R and Stata)
-- **Tools and evidence.** [stata-code](https://github.com/brycewang-stanford/stata-code) (lets coding agents, Jupyter and VS Code drive Stata) · [statspai-book](https://github.com/brycewang-stanford/statspai-book) (Causal Inference with AI Agents, an online book in progress) · [awesome-econometric-books-with-code](https://github.com/brycewang-stanford/awesome-econometric-books-with-code) (econometrics textbooks redone in Python and checked against Stata, number by number) · [p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) (measures specification search by coding agents)
+- **Tools and evidence.** [stata-code](https://github.com/brycewang-stanford/stata-code) (lets coding agents, Jupyter and VS Code drive Stata) · [statspai-book](https://github.com/brycewang-stanford/statspai-book) (Causal Inference with AI Agents, an online book in progress) · [awesome-econometric-books-with-code](https://github.com/brycewang-stanford/awesome-econometric-books-with-code) (econometrics textbooks redone in Python and checked against Stata, number by number) · [p-hacking-lab](https://github.com/brycewang-stanford/p-hacking-lab) (measures specification search by coding agents)
 - **Skills and workflows.** [Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) (agent skills for empirical research) · [Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) (journal-specific skill packs) · [Free-Research-Crew](https://github.com/brycewang-stanford/Free-Research-Crew) (a crew of RA agents, you stay the PI) · [Paper-WorkFlow](https://github.com/brycewang-stanford/Paper-WorkFlow) (staged workflow from idea to draft)
 
 <!-- END statspai-ecosystem -->
