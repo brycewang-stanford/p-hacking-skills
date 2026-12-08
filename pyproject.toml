@@ -37,7 +37,7 @@ phack = "phack.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/brycewang-stanford/p-hacking-lab"
-Documentation = "https://github.com/brycewang-stanford/p-hacking-lab/tree/main/docs"
+Documentation = "https://brycewang-stanford.github.io/p-hacking-lab/"
 Changelog = "https://github.com/brycewang-stanford/p-hacking-lab/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
